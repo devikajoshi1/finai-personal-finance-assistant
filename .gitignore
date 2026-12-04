@@ -48,3 +48,6 @@ coverage/
 *.njsproj
 *.sln
 *.sw?
+
+# Personal notes (keep private)
+design/FinAI-START-PROMPT.md
