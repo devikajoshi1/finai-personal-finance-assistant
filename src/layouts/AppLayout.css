@@ -1,0 +1,14 @@
+.app-layout{
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 100vh;
+}
+
+.main{
+    display: flex;
+    flex-direction: column;
+}
+
+.content{
+    padding: 0 var(--space-8) 40px;
+}
