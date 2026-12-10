@@ -49,5 +49,6 @@ coverage/
 *.sln
 *.sw?
 
-# Personal notes (keep private)
-design/FinAI-START-PROMPT.md
+# Private: design mockups, notes and learning guide (stay on this computer only)
+design/
+docs/
