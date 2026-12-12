@@ -3,6 +3,8 @@ import {
   LayoutDashboard, ArrowLeftRight, Upload, Sparkles,
   PieChart, Target, Settings, LogOut,
 } from 'lucide-react';
+import { signOut } from "firebase/auth";
+import { auth } from "../services/firebase";
 
 import "./Sidebar.css";
 
@@ -17,6 +19,11 @@ const links = [
 ];
 
 function Sidebar() {
+
+    async function handleLogout(){
+        await signOut(auth);
+    }
+
     return(
         <aside className="sidebar">
             <div className="logo">
@@ -33,7 +40,7 @@ function Sidebar() {
 
             <div className="spacer"></div>
 
-            <button className="nav-item">
+            <button className="nav-item" onClick={handleLogout}>
                 <LogOut size={20} />
                 Log out
             </button>

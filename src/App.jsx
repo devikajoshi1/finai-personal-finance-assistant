@@ -11,24 +11,29 @@ import Goals from "./pages/Goals";
 import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
 import AppLayout from "./layouts/AppLayout";
+import GuestRoute from "./components/GuestRoute";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
     return (
         <Routes>
-            
-            <Route path="/login" element={<Login/>} />
-            <Route path="/signup" element={<Signup/>} />
-            
-            <Route element={<AppLayout/>}>
-                <Route path="/" element={<Dashboard/>} />
-                <Route path="/transactions" element={<Transactions/>} />
-                <Route path="/imports" element={<Imports/>} />
-                <Route path="/insights" element={<Insights/>} />
-                <Route path="/budgets" element={<Budgets/>} />
-                <Route path="/goals" element={<Goals/>} />
-                <Route path="/settings" element={<Settings/>} />
+            <Route element={<GuestRoute />}>
+                <Route path="/login" element={<Login />} />
+                <Route path="/signup" element={<Signup />} />
             </Route>
-            <Route path="/*" element={<NotFound/>} />
+
+            <Route element={<ProtectedRoute />}>
+                <Route element={<AppLayout />}>
+                    <Route path="/" element={<Dashboard />} />
+                    <Route path="/transactions" element={<Transactions />} />
+                    <Route path="/imports" element={<Imports />} />
+                    <Route path="/insights" element={<Insights />} />
+                    <Route path="/budgets" element={<Budgets />} />
+                    <Route path="/goals" element={<Goals />} />
+                    <Route path="/settings" element={<Settings />} />
+                </Route>
+            </Route>
+            <Route path="/*" element={<NotFound />} />
 
         </Routes>
     )

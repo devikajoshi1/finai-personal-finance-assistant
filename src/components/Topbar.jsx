@@ -1,4 +1,5 @@
 import { useLocation } from "react-router-dom"
+import { useAuth } from "../hooks/useAuth";
 import "./Topbar.css";
 
 const pageInfo = {
@@ -15,14 +16,15 @@ const pageInfo = {
 function Topbar(){
     const location = useLocation();
     const info = pageInfo[location.pathname] ?? {title:'', sub:''};
-
+    const {user} = useAuth();
+    const letter = (user?.displayName || user?.email)?.[0]?.toUpperCase() ?? '?';
     return(
         <header className="topbar">
             <div className="topbar-titles">
                 <h1>{info.title}</h1>
                 <p>{info.sub}</p>
             </div>
-            <div className="avatar">D</div>
+            <div className="avatar">{letter}</div>
         </header>
     )
 }
