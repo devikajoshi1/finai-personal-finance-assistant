@@ -44,7 +44,7 @@ function Login() {
           setLoading(false);
         }
 
-        console.log('login with : ', email,password);
+    
     }
 
   return (

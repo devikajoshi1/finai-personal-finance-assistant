@@ -1,0 +1,92 @@
+.table-card{
+    margin-top: 24px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-card);
+}
+
+.table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th{
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    text-align: left;
+}
+
+.table th.right{
+    text-align: right;
+}
+
+.table td{
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.table tr:last-child td{
+    border-bottom: none;
+}
+
+.tx-name{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tx-avatar{
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    background: var(--bg-subtle);
+    color: var(--text);
+    font-weight: 500;
+}
+
+.tx-title{
+    font-weight: 500;
+}
+
+.tx-note{
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--text-muted);
+}
+
+.amount{
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.sk-stack{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sk-pill{
+    width: 70px;
+    height: 22px;
+    border-radius: var(--radius-full);
+}
+
+.sk-right{
+    margin-left: auto;
+}
+
+.tx-actions{
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+}

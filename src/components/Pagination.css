@@ -1,0 +1,35 @@
+.pager{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+}
+
+.page-info{
+    flex: 1;
+    color: var(--text-muted);
+}
+
+.pager-btn{
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    color: var(--text);
+    font-weight: 500;
+}
+
+.pager-btn.active{
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+}
+
+.pager-btn:disabled{
+    opacity: 0.4;
+    cursor: not-allowed;
+}

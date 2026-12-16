@@ -1,0 +1,12 @@
+.confirm-body{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.confirm-actions{
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
