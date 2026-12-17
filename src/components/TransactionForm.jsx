@@ -3,6 +3,7 @@ import { AlertCircle, Check } from 'lucide-react';
 import { EXPENSE_CATEGORIES, INCOME_CATEGORIES, PAYMENT_METHODS } from '../utils/categories';
 import { todayString } from '../utils/format';
 import "./TransactionForm.css";
+import QuickAdd from './QuickAdd';
 
 function emptyForm() {
   return {
@@ -34,16 +35,35 @@ function TransactionForm({ initialData, onSubmit, onCancel }) {
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);  
 
+  const [aiPicked, setAiPicked] = useState(false);
+
   const categories = form.type === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
 
   function handleChange(e) {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
+    if(name === 'category') setAiPicked(false);
   }
 
   function handleTypeChange(type) {
     const list = type === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
     setForm((prev) => ({ ...prev, type, category: list[0] }));
+    setAiPicked(false);
+  }
+
+  function handleAiFill(data){
+    setForm((prev)=>({
+      ...prev,
+      type: data.type,
+      title: data.title,
+      amount: String(data.amount),
+      category: data.category,
+      date: data.date,
+      payment: data.payment,
+      note: data.note,
+    }));
+    
+    setAiPicked(true);
   }
 
  async function handleSubmit(e) {
@@ -74,6 +94,9 @@ function TransactionForm({ initialData, onSubmit, onCancel }) {
 
   return (
     <form className="tx-form" onSubmit={handleSubmit}>
+      {!initialData && (
+        <QuickAdd onParsed={handleAiFill} />
+      )}
       <div className="segmented" role="group" aria-label="Transaction type">
         <button type="button" className={form.type === 'expense' ? 'active' : ''}
           aria-pressed={form.type === 'expense'} onClick={() => handleTypeChange('expense')}>
@@ -104,7 +127,9 @@ function TransactionForm({ initialData, onSubmit, onCancel }) {
         </div>
 
         <div className="field">
-          <label htmlFor="category">Category</label>
+          <label htmlFor="category">
+            Category {aiPicked && <span className="badge b-ai ai-picked">✦ AI picked</span>}
+          </label>
           <div className="input">
             <select id="category" name="category" value={form.category} onChange={handleChange}>
               {categories.map((c) => <option key={c} value={c}>{c}</option>)}

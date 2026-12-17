@@ -25,3 +25,7 @@
     justify-content: flex-end;
     gap: 12px;
 }
+.ai-picked{
+    margin-left: 6px;
+    padding: 2px 8px;
+}

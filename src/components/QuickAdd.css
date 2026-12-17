@@ -1,0 +1,61 @@
+.quick-add{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid color-mix(in srgb, var(--ai) 30%, transparent);
+    border-radius: var(--radius-md);
+    background: var(--ai-soft);
+}
+
+.quick-label{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--ai);
+}
+
+.quick-input{
+    padding-right: 4px;
+    border-color: color-mix(in srgb, var(--ai) 40%, transparent);
+}
+
+.quick-input:focus-within{
+    border-color: var(--ai);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ai) 20%, transparent);
+}
+
+.quick-btn{
+    padding: 6px 12px;
+    background: var(--ai);
+    color: #fff;
+}
+
+.quick-result{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.quick-result-label{
+    color: var(--text-muted);
+}
+
+.quick-done{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--income);
+}
+
+.quick-error{
+    font-size: 12px;
+    color: var(--expense);
+}
