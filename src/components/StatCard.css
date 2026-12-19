@@ -1,0 +1,40 @@
+.stat-card{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-card);
+}
+
+.stat-head{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stat-label{
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.stat-icon{
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+}
+
+.stat-value{
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
+}
+
+.stat-sub{
+    font-size: 12px;
+    font-weight: 500;
+}

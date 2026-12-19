@@ -38,13 +38,14 @@ function QuickAdd({onParsed}){
 
     return(
         <div className="quick-add">
-            <label htmlFor="quick-text" className="quick-label">
+            <label htmlFor="quick-text" className="quick-label" >
                 <Sparkles size={16} /> Quick add with AI
             </label>
 
             <div className="input quick-input">
                 <input 
                     id="quick-text"
+                    autoComplete="off"
                     placeholder='e.g. "Swiggy 450 dinner yesterday"'
                     value={text}
                     onChange={(e) => setText(e.target.value)}

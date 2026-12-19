@@ -1,0 +1,64 @@
+.donut{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.donut-chart{
+    position: relative;
+}
+
+.donut-center{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.donut-center span{
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.donut-center strong{
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+.donut-legend{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.donut-legend li{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+
+.legend-name{
+    flex: 1;
+}
+
+.legend-pct{
+    width: 44px;
+    text-align: right;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.legend-amt{
+    width: 80px;
+    text-align: right;
+    font-weight: 500;
+}
