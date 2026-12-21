@@ -51,3 +51,46 @@ export async function parseTransaction(text) {
     const result = await model.generateContent(prompt);
     return cleanResult(JSON.parse(result.response.text()));
 }
+const listSchema = Schema.object({
+    properties: {
+        items: Schema.array({
+            items: Schema.object({
+                properties: {
+                    ...transactionSchema.properties,
+                    confidence: Schema.enumString({
+                        enum: ['high', 'medium', 'low'],
+                    }),
+                },
+            }),
+        }),
+    },
+});
+
+const listModel = getGenerativeModel(ai,{
+    model: 'gemini-3.5-flash-lite',
+    generationConfig: {
+        responseMimeType: 'application/json',
+        responseSchema: listSchema,
+    },
+});
+export async function extractTransactions(text) {
+    const prompt = `Find every money transaction
+        in these bank SMS or statement lines from India.
+        Today is ${todayString()}.
+        Dates like 02-11-26 mean day-month-year.
+        Use a short merchant name in Title Case as the title.
+        Ignore OTPs, offers and balance-only messages.
+        If a message appears twice, list it twice.
+        If there are none, return an empty list.
+        Text:
+        ${text}`;
+
+    const result = await listModel.generateContent(prompt);
+    const data = JSON.parse(result.response.text());
+    const items = data.items ?? [];
+
+    return items.map((item) => ({
+        ...cleanResult(item),
+        confidence: item.confidence ?? 'medium',
+    }));
+}

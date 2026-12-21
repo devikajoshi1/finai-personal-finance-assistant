@@ -77,6 +77,15 @@
     filter: brightness(0.92);
 }
 
+.btn-ai{
+    background: var(--ai);
+    color: #fff;
+}
+
+.btn-ai:hover{
+    filter: brightness(0.92);
+}
+
 .alert-error {
     display: flex;
     align-items: flex-start;
@@ -86,6 +95,17 @@
     background: var(--expense-soft);
     color: var(--expense);
     font-weight: 500;
+}
+
+.alert-success {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    padding: var(--space-3) 14px;
+    border-radius: var(--radius-sm);
+    background: var(--income-soft);
+    color: var(--income);
 }
 
 .btn:disabled {

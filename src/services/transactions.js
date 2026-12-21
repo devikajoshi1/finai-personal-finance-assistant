@@ -8,6 +8,7 @@ import {
     query,
     serverTimestamp,
     updateDoc,
+    writeBatch
 } from 'firebase/firestore';
 import { db } from './firebase';
 
@@ -41,4 +42,16 @@ export function listenToTransactions(uid, onData, onError) {
     },
     onError,
   );
+}
+
+export function addManyTransactions(uid, list) {
+  const batch = writeBatch(db);
+  for (const data of list) {
+    const ref = doc(transactionsRef(uid));
+    batch.set(ref, {
+      ...data,
+      createdAt: serverTimestamp(),
+    });
+  }
+  return batch.commit();
 }

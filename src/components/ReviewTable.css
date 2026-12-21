@@ -1,0 +1,86 @@
+.col-check {
+    width: 44px;
+}
+
+.col-check input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.conf {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: capitalize;
+}
+
+.conf-bar {
+    position: relative;
+    width: 40px;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--bg-subtle);
+}
+
+.conf-bar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: var(--w);
+    background: var(--income);
+}
+
+.conf-high {
+    --w: 95%;
+}
+
+.conf-medium {
+    --w: 65%;
+}
+
+.conf-low {
+    --w: 35%;
+}
+.conf-low::after{
+    background: var(--warning);
+}
+.alert-success + .table-card{
+    margin-top: 0;
+}
+
+.review-table th, 
+.review-table td{
+    white-space: nowrap;
+}
+
+.dup-note svg {
+    flex-shrink: 0;
+}
+.review-table td.tx-title{
+    white-space: normal;
+}
+
+.review-table tr.dup td{
+    background: var(--warning-soft);
+}
+
+.dup-note{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--warning);
+    white-space: nowrap;
+}
+.cat-select {
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+}
