@@ -114,7 +114,7 @@ function Imports() {
             await addManyTransactions(user.uid, list);
             navigate('/transactions')
         } catch {
-            setSavingFailed(true);
+            setSaveFailed(true);
             setSaving(false);
         }
     }
