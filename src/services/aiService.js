@@ -94,3 +94,97 @@ export async function extractTransactions(text) {
         confidence: item.confidence ?? 'medium',
     }));
 }
+
+const watchSchema = Schema.object({
+    properties: {
+        kind: Schema.enumString({ enum: ['warning', 'good'] }),
+        title: Schema.string({ description: 'Short, max 8 words' }),
+        detail: Schema.string({ description: 'One short sentence' }),
+    },
+});
+
+const tipSchema = Schema.object({
+    properties: {
+        title: Schema.string({ description: 'Action, max 6 words' }),
+        detail: Schema.string({ description: 'One short sentence' }),
+        saving: Schema.number({ description: 'Rupees saved per month' }),
+    },
+});
+
+const insightSchema = Schema.object({
+    properties: {
+        headline: Schema.string({
+            description: 'One upbeat sentence, max 20 words',
+        }),
+        summary: Schema.string({
+            description: 'Two short sentences about the main patterns',
+        }),
+        score: Schema.number({
+            description: 'Money health score from 0 to 100',
+        }),
+        watch: Schema.array({ items: watchSchema }),
+        tips: Schema.array({ items: tipSchema }),
+    },
+});
+
+const insightModel = getGenerativeModel(ai, {
+    model: 'gemini-3.5-flash-lite',
+    generationConfig: {
+        responseMimeType: 'application/json',
+        responseSchema: insightSchema,
+    },
+});
+
+export async function generateInsights(report, name) {
+    const prompt = `You are a friendly money coach for a user in India.
+        Write a monthly check-up for ${name || 'the user'}.
+        Use ONLY the numbers below. Do not calculate new totals.
+        Amounts are in rupees. Write money like ₹1,43,420.
+        "change" is % vs last month.
+        Give 2 to 3 watch items and exactly 3 tips.
+        Keep it kind and practical.
+        Data:
+        ${JSON.stringify(report)}`;
+
+    const result = await insightModel.generateContent(prompt);
+    const data = JSON.parse(result.response.text());
+    const score = Math.round(Number(data.score) || 0);
+
+    return {
+        headline: String(data.headline ?? ''),
+        summary: String(data.summary ?? ''),
+        score: Math.min(100, Math.max(0, score)),
+        watch: (data.watch ?? []).slice(0, 3),
+        tips: (data.tips ?? []).slice(0, 3),
+    };
+}
+const goalTipSchema = Schema.object({
+    properties: {
+        tip: Schema.string({ description: 'One or two short sentences of advice' }),
+    },
+});
+
+const goalTipModel = getGenerativeModel(ai, {
+    model: 'gemini-3.5-flash-lite',
+    generationConfig: {
+        responseMimeType: 'application/json',
+        responseSchema: goalTipSchema,
+    },
+});
+
+export async function generateGoalTip(goal) {
+    const prompt = `You are a friendly money coach for a user in India.
+        Write one short tip (max 25 words) about this savings goal.
+        Use ONLY the numbers below. Do not calculate new numbers.
+        Amounts are in rupees. Write money like ₹1,43,420.
+        "need" = rupees to save each month. "usualSaving" = what they save in a normal month.
+        "monthlyIncome" is their income, or null if unknown.
+        If need is more than usualSaving, say it is too high and suggest a later date or smaller target.
+        Otherwise encourage them.
+        Data:
+        ${JSON.stringify(goal)}`;
+
+    const result = await goalTipModel.generateContent(prompt);
+    const data = JSON.parse(result.response.text());
+    return String(data.tip ?? '').trim().slice(0, 240);
+}

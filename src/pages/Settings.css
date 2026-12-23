@@ -1,0 +1,252 @@
+.settings {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    align-items: start;
+    gap: 24px;
+}
+
+.settings-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.settings-tabs button {
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-align: left;
+}
+
+.settings-tabs button:hover {
+    color: var(--text);
+}
+
+.settings-tabs button.active {
+    border-color: var(--border);
+    background: var(--bg-surface);
+    color: var(--text);
+}
+
+.settings-main {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.settings-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.settings-card h2 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.settings-card p {
+    font-size: 12px;
+}
+
+.settings-profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.settings-avatar {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-full);
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.input input:disabled {
+    color: var(--text-muted);
+    cursor: not-allowed;
+}
+
+.settings-help {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.set-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.settings-card h2 + .set-row {
+    padding-top: 0;
+    border-top: none;
+}
+
+.set-control {
+    width: 260px;
+    flex-shrink: 0;
+}
+
+.toggle {
+    position: relative;
+    flex-shrink: 0;
+    width: 40px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-full);
+    background: var(--border);
+    transition: background 0.2s;
+}
+
+.toggle span {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.2s;
+}
+
+.toggle.on {
+    background: var(--primary);
+}
+
+.toggle.on span {
+    transform: translateX(16px);
+}
+
+.toggle:focus-visible,
+.theme-opt:focus-visible,
+.settings-tabs button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.theme-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.theme-opt {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    color: var(--text);
+    text-align: left;
+}
+
+.theme-opt.on {
+    border: 2px solid var(--primary);
+    padding: 9px;
+}
+
+/* Tiny picture of the app: a side bar (first i) and a top bar (second i). */
+.theme-prev {
+    position: relative;
+    height: 64px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: #F6F7FB;
+}
+
+.theme-prev i:first-child {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 28px;
+    background: #fff;
+}
+
+.theme-prev i:last-child {
+    position: absolute;
+    top: 10px;
+    left: 38px;
+    right: 10px;
+    height: 8px;
+    border-radius: 4px;
+    background: #A5A3F5;
+}
+
+.theme-prev.dark {
+    background: #0B1020;
+}
+
+.theme-prev.dark i:first-child {
+    background: #121A2E;
+}
+
+.theme-prev.dark i:last-child {
+    background: #3730A3;
+}
+
+.theme-prev.system {
+    background: linear-gradient(90deg, #F6F7FB 50%, #0B1020 50%);
+}
+
+.theme-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+.settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+}
+
+.settings-saved {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+}
+
+.settings-privacy {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.settings-privacy svg {
+    flex-shrink: 0;
+}
+
+.settings-privacy p {
+    font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toggle,
+    .toggle span {
+        transition: none;
+    }
+}

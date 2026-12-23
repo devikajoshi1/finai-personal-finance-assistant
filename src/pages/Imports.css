@@ -128,20 +128,6 @@
     color: var(--ai);
 }
 
-.spinner{
-    width: 16px;
-    height: 16px;
-    border: 2px solid var(--ai-soft);
-    border-top-color: var(--ai);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin{
-    to{
-        transform: rotate(360deg);
-    }
-}
 
 .paste-error{
     border: 2px solid var(--expense);

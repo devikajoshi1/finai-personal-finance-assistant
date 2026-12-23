@@ -1,0 +1,66 @@
+.budget-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.budget-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.budget-name {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    font-size: 12px;
+}
+
+.budget-name strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.budget-spent {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.budget-spent span:first-child {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.budget-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.budget-add {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 196px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-lg);
+    background: transparent;
+    color: var(--text);
+    text-align: center;
+}
+
+.budget-add:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.budget-add span:last-child {
+    font-size: 12px;
+}

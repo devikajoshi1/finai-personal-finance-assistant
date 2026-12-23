@@ -11,15 +11,6 @@
     gap: 16px;
 }
 
-.optional{
-    color: var(--text-muted);
-    font-weight: 400;
-}
-
-.input-prefix{
-    color: var(--text-muted);
-}
-
 .form-actions{
     display: flex;
     justify-content: flex-end;

@@ -39,7 +39,7 @@ function RecentTransactions({ transactions }){
                                 {t.category}
                             </span>
                             <span className={`recent-amt ${isIncome ? 'c-income' : 'c-expense'}`}>
-                                {isIncome ? '+ ' : '−'}
+                                {isIncome ? '+ ' : '− '}
                                 {formatCurrency(t.amount)}
                             </span>
                         </li>

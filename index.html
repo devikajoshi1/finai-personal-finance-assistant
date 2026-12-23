@@ -4,7 +4,17 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>finai</title>
+    <title>FinAI</title>
+    <script>
+      // Set the theme before React loads, so the page never flashes white.
+      (function () {
+        var t = localStorage.getItem('finai-theme') || 'light';
+        if (t === 'system') {
+          t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

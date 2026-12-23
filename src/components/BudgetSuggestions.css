@@ -1,0 +1,61 @@
+.sugg-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sugg-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sugg-icon {
+    background: var(--ai-soft);
+    color: var(--ai);
+}
+
+.sugg-title {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.sugg-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sugg {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-md);
+}
+
+.sugg-name {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    font-size: 12px;
+}
+
+.sugg-name strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sugg-limit {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sugg-all {
+    align-self: flex-start;
+}

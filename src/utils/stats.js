@@ -60,3 +60,35 @@ export function getCategoryBreakdown(transactions) {
     }))
     .sort((a, b) => b.amount - a.amount);
 }
+
+function previousMonth(month){
+  const [year, m]= month.split('-').map(Number);
+  return monthKey(new Date(year, m -2 , 1));
+}
+
+export function getMonthReport(transactions, month) {
+  const prev = previousMonth(month);
+  const thisTx = transactions.filter((t) => t.date.startsWith(month));
+  const lastTx = transactions.filter((t) => t.date.startsWith(prev));
+
+  const totals = getTotals(thisTx);
+  const lastTotals = getTotals(lastTx);
+  
+  const lastByCat = getCategoryBreakdown(lastTx);
+  const categories = getCategoryBreakdown(thisTx).map((c) => {
+    const before = lastByCat.find((l) => l.category === c.category);
+    const change = before
+      ? Math.round(((c.amount - before.amount) / before.amount) * 100)
+      : null;
+    return { ...c, lastAmount: before ? before.amount : 0, change };
+  });
+
+  return {
+    month,
+    previous: prev,
+    count: thisTx.length,
+    totals,
+    lastTotals,
+    categories,
+  };
+}
