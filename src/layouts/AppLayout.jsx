@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import "../layouts/AppLayout.css";
@@ -10,7 +11,10 @@ function AppLayout() {
             <main className="main">
                 <Topbar />
                 <div className="content">
-                    <Outlet />
+                    {/* Shown for a moment while a page's code downloads. */}
+                    <Suspense fallback={<div className="content-loading">Loading…</div>}>
+                        <Outlet />
+                    </Suspense>
                 </div>
             </main>
         </div>

@@ -1,15 +1,18 @@
 import { Route, Routes } from "react-router-dom";
-import Dashboard from "./pages/Dashboard";
+import { lazy } from "react";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
-import Transactions from "./pages/Transactions";
-
-import Imports from "./pages/Imports";
-import Insights from "./pages/Insights";
-import Budgets from "./pages/Budgets";
-import Goals from "./pages/Goals";
-import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
+
+// lazy() = download a page's code only when the user opens it.
+// The first load gets smaller, because charts and AI code wait until needed.
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Transactions = lazy(() => import("./pages/Transactions"));
+const Imports = lazy(() => import("./pages/Imports"));
+const Insights = lazy(() => import("./pages/Insights"));
+const Budgets = lazy(() => import("./pages/Budgets"));
+const Goals = lazy(() => import("./pages/Goals"));
+const Settings = lazy(() => import("./pages/Settings"));
 import AppLayout from "./layouts/AppLayout";
 import GuestRoute from "./components/GuestRoute";
 import ProtectedRoute from "./components/ProtectedRoute";
